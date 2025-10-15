@@ -1,0 +1,3 @@
+- Create a Namespace : kubectl create namespace introduction
+- Create Pods : kubectl apply -f deployment.yaml -n introduction
+- Create a Service : kubectl apply -f services.yaml -n introduction

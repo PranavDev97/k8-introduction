@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-server-deployment
+  labels:
+    app: echo-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: echo-server
+  template:
+    metadata:
+      labels:
+        app: echo-server
+    spec:
+      containers:
+        - name: echo-server
+          image: kicbase/echo-server:1.0
+          ports:
+            - containerPort: 8080
+
+
+# Key Components of the Deployment file:
+
+# apiVersion: apps/v1: Specifies the Kubernetes API version to use
+# kind: Deployment: Defines the resource type as a Deployment.
+# metadata: Contains data that helps uniquely identify the object, such as its name.
+# spec.replicas: 3: Instructs Kubernetes to maintain three identical pods (replicas) for this application.
+# spec.selector: Defines how the Deployment finds which pods to manage. The matchLabels field must match the labels defined in the pod template (spec.template.metadata.labels).
+# spec.template: Describes the pods that will be created.
+# template.spec.containers: Specifies the list of containers to run inside each pod.
+# image: kicbase/echo-server:1.0: The container image to use.
+# containerPort: 8080: The port that the container exposes.
