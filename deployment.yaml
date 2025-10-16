@@ -1,25 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: echo-server-deployment
+  name: multi-server-deployment
   labels:
-    app: echo-server
+    app: multi-server
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: echo-server
+      app: multi-server
   template:
     metadata:
       labels:
-        app: echo-server
+        app: multi-server
     spec:
       containers:
         - name: echo-server
           image: kicbase/echo-server:1.0
           ports:
-            - containerPort: 8080
-
+            - name: echo-svr-port
+              containerPort: 8080
+        - name: http-server
+          image: hashicorp/http-echo:0.2.3
+          args:
+            - "-text=Hello from http-echo"
+            - "-listen=:8082"
+          ports:
+            - name : http-svr-port
+              containerPort: 8082
 
 # Key Components of the Deployment file:
 
@@ -30,5 +38,6 @@ spec:
 # spec.selector: Defines how the Deployment finds which pods to manage. The matchLabels field must match the labels defined in the pod template (spec.template.metadata.labels).
 # spec.template: Describes the pods that will be created.
 # template.spec.containers: Specifies the list of containers to run inside each pod.
-# image: kicbase/echo-server:1.0: The container image to use.
-# containerPort: 8080: The port that the container exposes.
+# image: The container image to use.
+# ports.containerPort: The port that the container exposes.
+# ports.name: a name for the port that can be referenced in other parts of the configuration or in the service file

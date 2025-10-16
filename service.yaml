@@ -1,15 +1,22 @@
 apiVersion : v1
 kind: Service
 metadata:
-  name: echo-server-service
+  name: multi-server-service
 spec:
   type : NodePort
   selector:
-    app: echo-server
+    app: multi-server
   ports:
-    - protocol: TCP
+    - name : echo-server-main
+      protocol: TCP
       port: 80
-      targetPort: 8080
+      targetPort: echo-svr-port
+      nodePort: 30697
+    - name : http-server-sidecar
+      protocol: TCP
+      port: 82
+      targetPort: http-svr-port
+      nodePort: 30698
 
 
 # Key Components of the Service file:
@@ -17,7 +24,7 @@ spec:
 # apiVersion: v1: The API version for Service resources.
 # kind: Service: Defines the resource type as a Service.
 # spec.type: NodePort: Specifies the type of service. NodePort makes the service accessible from outside the cluster at <NodeIP>:<NodePort>. Other common types are ClusterIP (default) and LoadBalancer.
-# spec.selector.app: echo-server: This is crucial. It tells the Service which pods to forward traffic to by matching the pods' labels. This must match the app: echo-server label set in the Deployment's pod template.
+# spec.selector.app: multi-server: This is crucial. It tells the Service which pods to forward traffic to by matching the pods' labels. This must match the app: multi-server label set in the Deployment's pod template.
 # spec.ports: Defines the port mapping.
-# port: 80: The port on which the service is exposed inside the cluster.
-# targetPort: 80: The port on the pods that the traffic should be forwarded to. This should match the containerPort in the Deployment.
+# port: The port on which the service is exposed inside the cluster.
+# targetPort: The name of the port on the pods that the traffic should be forwarded to. This should match the port.name in the Deployment.
